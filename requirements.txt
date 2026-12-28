@@ -1,0 +1,24 @@
+# Target: Windows, Python 3.11 (PySpark 3.5 does not support newer Pythons such as 3.13+)
+# Versions required by the assignment
+numpy==1.26.4
+pandas==2.2.3
+pyarrow==17.0.0
+pyspark==3.5.7
+gradio==6.32.0
+pandas-gbq==0.35.3
+
+# Required without a fixed version: versions found compatible by dry run on 2026-12-28.
+# Replace with the lab manual's versions if it lists them.
+matplotlib==3.11.2
+seaborn==0.13.2
+plotly==7.3.0
+openpyxl==3.1.5
+requests==2.34.2
+jupyterlab==4.7.0
+notebook==7.7.0
+google-cloud-bigquery==3.47.2
+google-auth==2.63.7
+google-auth-oauthlib==1.6.0
+db-dtypes==1.9.0
+wordcloud==1.9.6
+textblob==0.20.1

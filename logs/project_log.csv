@@ -1,0 +1,10 @@
+date,phase,task,command_or_code,result,issue,next_action,evidence
+2026-12-28,0,Inspect project folder and documents,"Get-ChildItem; git status; pdftotext","Found README, .gitignore, crop-price CSV; read proposal, scope update and approval message",Assignment and lab manual not found,Student to provide both,README.md
+2026-12-28,0,Check hardware and software,"version commands; Get-CimInstance","Python 3.11.9, Java 8, Hadoop 3.3.6 and Git available; PySpark missing",C: has 3 GB free,Choose Java and Hadoop versions,reports/environment_report.md
+2026-12-28,0,Record platform decision,-,Native Windows chosen by student,Plan specifies Ubuntu 22.04 through WSL,Obtain instructor approval,PROJECT_PLAN.md
+2026-12-28,0,Test Hadoop on Windows,hadoop version,Works from C:\Hadoop and E:\,Fails from the project folder path,Use a subst drive letter,reports/environment_report.md
+2026-12-28,0,Check package compatibility,pip install --dry-run (4 groups),All 4 groups resolved for Python 3.11; PySpark not included,Earlier attempts timed out or used the wrong Python version,Install after confirmation,requirements.txt
+2026-12-28,0,First look at crop-price CSV,pandas read_csv (read-only),"97,896 rows; 8 columns; 2023-01-01 to 2026-07-31; 20 markets; 6 crops; 10,378 blank prices","No quantity, cost, comment or stated unit",Full audit in Phase 1,README.md
+2026-12-28,0,Create structure and documents,mkdir; file creation,"Folders, README, plan, log, requirements, config example and ignore rules created",None,Student confirmation,PROJECT_PLAN.md
+2026-12-28,1,Check crop-price source,"git hash-object; src/ingestion/audit_crop_prices.py","Identical to the GitHub file; 233 suspicious prices; 7-day target possible",AMIS price pages timed out; values not compared with AMIS; no AMIS terms of use found,Compare a sample with AMIS,src/ingestion/audit_crop_prices.py
+2026-12-28,0,Record instructor approvals,-,"Student reported approval of proposal, Windows setup, simulated columns and AI help",Written proof not seen,Student to keep written approval,PROJECT_PLAN.md

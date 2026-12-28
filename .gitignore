@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# ---- Project rules ----
+# Data files stay local until each source's licence is confirmed (Phase 1)
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+/amis_mandi_prices_raw.csv
+# Secrets: only the example config is ever committed
+/config/*
+!/config/config.example.env
+*credentials*.json
+*service-account*.json
