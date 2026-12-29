@@ -12,6 +12,10 @@ from google.cloud import bigquery
 SCOPES = ["https://www.googleapis.com/auth/bigquery"]
 project, folder = os.environ["GOOGLE_CLOUD_PROJECT"], Path(sys.argv[1]) / "data/processed/bigquery"
 key = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
+if key and not Path(key).is_file():
+    print("No key file found, so the browser sign-in is used instead.")
+    del os.environ["GOOGLE_APPLICATION_CREDENTIALS"]
+    key = None
 if key:
     from google.oauth2 import service_account
     cred = service_account.Credentials.from_service_account_file(key, scopes=SCOPES)

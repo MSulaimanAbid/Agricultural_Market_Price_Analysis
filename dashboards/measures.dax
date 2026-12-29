@@ -1,0 +1,21 @@
+// CODE:33  Steps 7.2 and 7.4 - paste each one with New measure, New column or New table.
+// Quantity, cost, revenue and profit are SIMULATED.
+
+// ---- New measures (Home > New measure, with the sales table selected) ----
+Units = SUM(sales[sim_quantity])
+Revenue = SUMX(sales, sales[price] * sales[sim_quantity])
+Expenses = SUMX(sales, sales[sim_unit_cost] * sales[sim_quantity])
+Profit = [Revenue] - [Expenses]
+Sales Count = COUNTROWS(sales)
+Markets Count = DISTINCTCOUNT(sales[market])
+Crops Count = DISTINCTCOUNT(sales[crop])
+Average Price = AVERAGE(sales[price])
+Profit Margin = DIVIDE([Profit], [Revenue])
+Is Highest = IF([Profit] = MAXX(ALLSELECTED(markets[market]), [Profit]), "#D9622B", "#2A78D6")
+
+// ---- New columns (Table tools > New column, with the sales table selected) ----
+Line Revenue = sales[price] * sales[sim_quantity]
+Price Level = SWITCH(TRUE(), sales[price] < 5000, "Low", sales[price] <= 10000, "Medium", "High")
+
+// ---- New table (Modeling > New table) ----
+Dates = ADDCOLUMNS(CALENDAR(DATE(2023, 1, 1), DATE(2026, 7, 31)), "Year", YEAR([Date]), "Month No", MONTH([Date]), "Month", FORMAT([Date], "MMM"), "Year Month", FORMAT([Date], "YYYY-MM"))
